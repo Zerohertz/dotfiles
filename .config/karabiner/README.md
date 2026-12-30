@@ -1,3 +1,3 @@
 <p align="center">
-    <img width="534" src="https://github.com/user-attachments/assets/d2c21868-af5d-4f1c-acf7-bf0592c43045">
+    <img width="581" height="213" src="https://github.com/user-attachments/assets/59a8fffa-6a0c-47a6-a1f8-227c1def80bb" />
 </p>
