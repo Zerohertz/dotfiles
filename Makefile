@@ -6,7 +6,7 @@ ROOT_HOME := $(shell echo ~root)
 linux: zsh p10k tmux neofetch vim nvim git gpg
 
 .PHONY: macos
-macos: zsh p10k tmux neofetch vim nvim git gpg kitty ghostty aerospace neovide opencode kix
+macos: zsh p10k tmux neofetch vim nvim git gpg kitty ghostty aerospace neovide kix
 
 .PHONY: zsh
 zsh:
@@ -86,13 +86,6 @@ aerospace:
 neovide:
 	@rm -rf $(HOME)/.config/neovide
 	@ln -sf $(PWD)/.config/neovide $(HOME)/.config/neovide
-
-.PHONY: opencode
-opencode:
-	@npm install -g opencode-ai@latest
-	@rm -rf $(HOME)/.config/opencode
-	@ln -sf $(PWD)/.config/opencode $(HOME)/.config/opencode
-	@npx oh-my-opencode install
 
 .PHONY: kix
 kix:
