@@ -14,8 +14,8 @@ on-focused-monitor-changed = []
 focus-follows-mouse.enabled = false
 automatically-unhide-macos-hidden-apps = false
 
-# Only keep non-empty workspaces
-persistent-workspaces = []
+# Keep one anchor workspace per monitor so startup lands cleanly on 1 (main) and 6 (secondary)
+persistent-workspaces = ['1', '6']
 
 key-mapping.preset = 'qwerty'
 
@@ -86,6 +86,11 @@ gaps.outer.right = 0
     r = ['flatten-workspace-tree', 'mode main']
 
 [workspace-to-monitor-force-assignment]
+    1 = 'main'
+    2 = 'main'
+    3 = 'main'
+    4 = 'main'
+    5 = 'main'
     6 = ['secondary', 'main']
     7 = ['secondary', 'main']
     8 = ['secondary', 'main']
