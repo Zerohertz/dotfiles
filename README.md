@@ -33,9 +33,6 @@
     />
   </a>
   <br />
-  <a href="https://deepwiki.com/Zerohertz/dotfiles">
-    <img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" />
-  </a>
   <img
     width="1773"
     alt="Neovim"
