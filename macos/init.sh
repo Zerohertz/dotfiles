@@ -16,6 +16,10 @@ brew install --cask karabiner-elements
 
 # -------- AeroSpace -------- #
 brew install --cask nikitabobko/tap/aerospace
+defaults write com.apple.dock expose-group-apps -bool true
+defaults write -g NSAutomaticWindowAnimationsEnabled -bool false
+defaults write -g NSWindowShouldDragOnGesture -bool true
+killall Dock
 
 # -------- Dev -------- #
 brew install gh
