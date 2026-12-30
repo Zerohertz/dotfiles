@@ -166,16 +166,10 @@
             src="https://img.shields.io/badge/Karabiner-7F52FF?logo=kotlin&logoColor=ffffff"
           />
         </a>
-        <a href=".config/yabai/yabairc">
+        <a href=".config/aerospace/aerospace.toml">
           <img
-            alt="yabai"
-            src="https://img.shields.io/badge/yabai-00364B?logo=yabai&logoColor=ffffff"
-          />
-        </a>
-        <a href=".config/skhd/skhdrc">
-          <img
-            alt="skhd"
-            src="https://img.shields.io/badge/skhd-00364B?logo=htmx&logoColor=ffffff"
+            alt="AeroSpace"
+            src="https://img.shields.io/badge/AeroSpace-00364B?logo=apple&logoColor=ffffff"
           />
         </a>
       </td>

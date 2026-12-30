@@ -1,0 +1,153 @@
+config-version = 2
+
+after-startup-command = [
+    'exec-and-forget borders active_color=0xff800a0a inactive_color=0x00000000 width=5.0 style=round hidpi=on',
+]
+start-at-login = true
+auto-reload-config = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+on-focused-monitor-changed = []
+focus-follows-mouse.enabled = false
+automatically-unhide-macos-hidden-apps = false
+
+# Only keep non-empty workspaces
+persistent-workspaces = []
+
+key-mapping.preset = 'qwerty'
+
+gaps.inner.horizontal = 0
+gaps.inner.vertical = 0
+gaps.outer.left = 0
+gaps.outer.bottom = 0
+gaps.outer.top = 0
+gaps.outer.right = 0
+
+[mode.main.binding]
+    # focus window
+    ctrl-alt-h = 'focus left'
+    ctrl-alt-j = 'focus down'
+    ctrl-alt-k = 'focus up'
+    ctrl-alt-l = 'focus right'
+
+    # move window
+    shift-alt-h = 'move left'
+    shift-alt-j = 'move down'
+    shift-alt-k = 'move up'
+    shift-alt-l = 'move right'
+
+    # layout & resize
+    ctrl-slash = 'layout tiles horizontal vertical'
+    ctrl-minus = 'resize smart -50'
+    ctrl-equal = 'resize smart +50'
+    alt-tab = 'workspace-back-and-forth'
+    ctrl-semicolon = 'mode service'
+
+    # fast focus workspace
+    ctrl-1 = 'workspace 1'
+    ctrl-2 = 'workspace 2'
+    ctrl-3 = 'workspace 3'
+    ctrl-4 = 'workspace 4'
+    ctrl-5 = 'workspace 5'
+    ctrl-6 = 'workspace 6'
+    ctrl-7 = 'workspace 7'
+    ctrl-8 = 'workspace 8'
+    ctrl-9 = 'workspace 9'
+    ctrl-shift-h = 'workspace --wrap-around prev'
+    ctrl-shift-l = 'workspace --wrap-around next'
+
+    # move focused window to workspace and follow focus
+    ctrl-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+    ctrl-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+    ctrl-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+    ctrl-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+    ctrl-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+    ctrl-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+    ctrl-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+    ctrl-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+    ctrl-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
+
+    # focus monitor
+    ctrl-cmd-h = 'focus-monitor left'
+    ctrl-cmd-j = 'focus-monitor down'
+    ctrl-cmd-k = 'focus-monitor up'
+    ctrl-cmd-l = 'focus-monitor right'
+
+    # toggle fullscreen
+    ctrl-q = 'fullscreen'
+
+[mode.service.binding]
+    esc = 'mode main'
+    h = ['move-node-to-monitor --focus-follows-window --wrap-around left', 'mode main']
+    l = ['move-node-to-monitor --focus-follows-window --wrap-around right', 'mode main']
+    r = ['flatten-workspace-tree', 'mode main']
+
+[workspace-to-monitor-force-assignment]
+    1 = 'main'
+    2 = 'main'
+    3 = 'main'
+    4 = 'main'
+    5 = 'main'
+    6 = ['secondary', 'main']
+    7 = ['secondary', 'main']
+    8 = ['secondary', 'main']
+    9 = ['secondary', 'main']
+
+# Floating window rules
+[[on-window-detected]]
+    if.app-id = 'com.apple.calculator'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.systempreferences'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.SoftwareUpdate'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'us.zoom.xos'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.PhotoBooth'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.archiveutility'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.AppStore'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.ActivityMonitor'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.finder'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.google.drivefs'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.kakao.KakaoTalkMac'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.apple.SystemProfiler'
+    if.window-title-regex-substring = 'About This Mac'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-name-regex-substring = '^Python$'
+    run = 'layout floating'

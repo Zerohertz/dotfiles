@@ -6,7 +6,7 @@ ROOT_HOME := $(shell echo ~root)
 linux: zsh p10k tmux neofetch vim nvim git gpg
 
 .PHONY: macos
-macos: zsh p10k tmux neofetch vim nvim git gpg kitty ghostty yabai neovide claude opencode kix
+macos: zsh p10k tmux neofetch vim nvim git gpg kitty ghostty aerospace neovide claude opencode kix
 
 .PHONY: zsh
 zsh:
@@ -77,12 +77,10 @@ ghostty:
 	@rm -rf $(HOME)/.config/ghostty
 	@ln -sf $(PWD)/.config/ghostty $(HOME)/.config/ghostty
 
-.PHONY: yabai
-yabai:
-	@rm -rf $(HOME)/.config/yabai
-	@rm -rf $(HOME)/.config/skhd
-	@ln -sf $(PWD)/.config/yabai $(HOME)/.config/yabai
-	@ln -sf $(PWD)/.config/skhd $(HOME)/.config/skhd
+.PHONY: aerospace
+aerospace:
+	@rm -rf $(HOME)/.config/aerospace
+	@ln -sf $(PWD)/.config/aerospace $(HOME)/.config/aerospace
 
 .PHONY: neovide
 neovide:
