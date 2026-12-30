@@ -16,7 +16,6 @@ brew install --cask karabiner-elements
 
 # -------- AeroSpace -------- #
 brew install --cask nikitabobko/tap/aerospace
-brew install FelixKratz/formulae/borders
 
 # -------- Dev -------- #
 brew install gh
