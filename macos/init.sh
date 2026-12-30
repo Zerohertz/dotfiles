@@ -52,12 +52,14 @@ brew install mongodb-community-shell
 brew install --cask postman
 brew install --cask mactex
 
-npm install -g @anthropic-ai/claude-code
-npm install -g ccusage
-npm install -g oh-my-claude-sisyphus@latest
-npm install -g opencode-ai@latest
-npx oh-my-opencode install
-npm install -g @google/gemini-cli
+# npm install -g @anthropic-ai/claude-code
+# npm install -g ccusage
+# npm install -g oh-my-claude-sisyphus@latest
+# npm install -g opencode-ai@latest
+# npx oh-my-opencode install
+# npm install -g @google/gemini-cli
+brew install --cask google-gemini
+brew install --cask antigravity
 
 # -------- Neovim -------- #
 bash <(curl -fsSL https://raw.githubusercontent.com/Zerohertz/nvim/refs/heads/main/scripts/install.sh)

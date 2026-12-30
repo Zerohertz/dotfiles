@@ -140,18 +140,14 @@
     <tr>
       <td align="center"><strong>Agents</strong></td>
       <td align="center">
-        <a href=".claude">
-          <img
-            alt="Claude Code"
-            src="https://img.shields.io/badge/Claude Code-D97757?logo=claude&logoColor=ffffff"
-          />
-        </a>
-        <a href=".config/opencode">
-          <img
-            alt="OpenCode"
-            src="https://img.shields.io/badge/OpenCode-000000?logo=oclc&logoColor=ffffff"
-          />
-        </a>
+        <img
+          alt="Antigravity"
+          src="https://img.shields.io/badge/Antigravity-4285F4?logo=google&logoColor=ffffff"
+        />
+        <img
+          alt="Claude Code"
+          src="https://img.shields.io/badge/Claude Code-D97757?logo=claude&logoColor=ffffff"
+        />
       </td>
     </tr>
     <tr>

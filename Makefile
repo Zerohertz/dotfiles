@@ -6,7 +6,7 @@ ROOT_HOME := $(shell echo ~root)
 linux: zsh p10k tmux neofetch vim nvim git gpg
 
 .PHONY: macos
-macos: zsh p10k tmux neofetch vim nvim git gpg kitty ghostty aerospace neovide claude opencode kix
+macos: zsh p10k tmux neofetch vim nvim git gpg kitty ghostty aerospace neovide opencode kix
 
 .PHONY: zsh
 zsh:
@@ -86,33 +86,6 @@ aerospace:
 neovide:
 	@rm -rf $(HOME)/.config/neovide
 	@ln -sf $(PWD)/.config/neovide $(HOME)/.config/neovide
-
-.PHONY: claude
-claude:
-	@npm install -g @anthropic-ai/claude-code
-	@npm install -g ccusage
-	-@claude mcp add -s user -t http context7 https://mcp.context7.com/mcp
-	-@claude mcp add -s user sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking
-	@rm -rf $(HOME)/.claude/settings.json
-	@ln -sf $(PWD)/.claude/settings.json $(HOME)/.claude/settings.json
-	@rm -rf $(HOME)/.claude/commands
-	@ln -sf $(PWD)/.claude/commands $(HOME)/.claude/commands
-	@rm -rf $(HOME)/.claude/hooks
-	@ln -sf $(PWD)/.claude/hooks $(HOME)/.claude/hooks
-	@rm -rf $(HOME)/.claude/agents
-	@ln -sf $(PWD)/.claude/agents $(HOME)/.claude/agents
-	# @rm -rf $(HOME)/.claude/teams
-	# @ln -sf $(PWD)/.claude/teams $(HOME)/.claude/teams
-	-@claude plugin marketplace add jarrodwatts/claude-hud
-	-@claude plugin install claude-hud@claude-hud
-	# /claude-hud:setup
-	-@claude plugin marketplace add Yeachan-Heo/oh-my-claudecode
-	-@claude plugin install oh-my-claudecode
-	@ln -sf $(PWD)/.claude/.omc-config.json $(HOME)/.claude/.omc-config.json
-	# NOTE:
-	# @claude config set theme dark-daltonized
-	# -@claude mcp add -s user -t http github https://api.githubcopilot.com/mcp/ -H "Authorization: Bearer $(GITHUB_TOKEN)"
-	# -@claude mcp add -s user playwright -- npx -y @playwright/mcp@latest
 
 .PHONY: opencode
 opencode:
