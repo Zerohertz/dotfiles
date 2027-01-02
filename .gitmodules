@@ -6,3 +6,7 @@
 	path = linux/config
 	url = https://github.com/Zerohertz/linux-config
 	branch = main
+[submodule "agent"]
+	path = agent
+	url = https://github.com/Zerohertz/agent-config
+	branch = main

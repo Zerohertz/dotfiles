@@ -3,10 +3,10 @@ USER := $(shell whoami)
 ROOT_HOME := $(shell echo ~root)
 
 .PHONY: linux
-linux: zsh p10k tmux neofetch vim nvim git gpg
+linux: zsh p10k tmux neofetch vim nvim git gpg agent
 
 .PHONY: macos
-macos: zsh p10k tmux neofetch vim nvim git gpg kitty ghostty aerospace neovide kix
+macos: zsh p10k tmux neofetch vim nvim git gpg agent kitty ghostty aerospace neovide kix
 
 .PHONY: zsh
 zsh:
@@ -66,6 +66,13 @@ git:
 gpg:
 	@mkdir -p $(HOME)/.gnupg
 	@ln -sf $(PWD)/.gnupg/gpg-agent.conf $(HOME)/.gnupg/gpg-agent.conf
+
+.PHONY: agent
+agent:
+	@mkdir -p $(HOME)/.gemini $(HOME)/.gemini/config
+	@ln -sf $(CURDIR)/agent/GEMINI.md $(HOME)/.gemini/GEMINI.md
+	@ln -sf $(HOME)/.gemini/GEMINI.md $(HOME)/.gemini/config/GEMINI.md
+	@cd $(CURDIR)/agent && git switch main && git pull origin main
 
 .PHONY: kitty
 kitty:
