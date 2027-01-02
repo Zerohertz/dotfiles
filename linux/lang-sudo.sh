@@ -20,7 +20,7 @@ UV_PYTHON_INSTALL_DIR=/opt/venv uv venv /opt/venv/main --python 3.12 --prompt "m
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash &&
 	export NVM_DIR="$HOME/.nvm" &&
 	[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" &&
-	nvm install 24 &&
+	nvm install --lts &&
 	npm install -g neovim tree-sitter-cli &&
 	chown -R zerohertz:zerohertz $HOME/.nvm &&
 	mv $HOME/.nvm /home/zerohertz/.nvm &&
