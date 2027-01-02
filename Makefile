@@ -3,10 +3,10 @@ USER := $(shell whoami)
 ROOT_HOME := $(shell echo ~root)
 
 .PHONY: linux
-linux: zsh p10k tmux neofetch vim nvim git gpg agent
+linux: zsh p10k git gpg agent tmux vim nvim neofetch
 
 .PHONY: macos
-macos: zsh p10k tmux neofetch vim nvim git gpg agent kitty ghostty aerospace neovide kix
+macos: zsh p10k git gpg agent tmux vim nvim neofetch kitty ghostty aerospace neovide kix
 
 .PHONY: zsh
 zsh:
@@ -29,14 +29,25 @@ ifneq ($(USER), root)
 	@sudo ln -sf $(CURDIR)/.p10k.zsh $(ROOT_HOME)/.p10k.zsh
 endif
 
+.PHONY: git
+git:
+	@ln -sf $(CURDIR)/.gitconfig $(HOME)/.gitconfig
+
+.PHONY: gpg
+gpg:
+	@mkdir -p $(HOME)/.gnupg
+	@ln -sf $(CURDIR)/.gnupg/gpg-agent.conf $(HOME)/.gnupg/gpg-agent.conf
+
+.PHONY: agent
+agent:
+	@mkdir -p $(HOME)/.gemini $(HOME)/.gemini/config
+	@ln -sf $(CURDIR)/agent/GEMINI.md $(HOME)/.gemini/GEMINI.md
+	@ln -sf $(HOME)/.gemini/GEMINI.md $(HOME)/.gemini/config/GEMINI.md
+	@cd $(CURDIR)/agent && git switch main && git pull origin main
+
 .PHONY: tmux
 tmux:
 	@ln -sf $(CURDIR)/.tmux.conf $(HOME)/.tmux.conf
-
-.PHONY: neofetch
-neofetch:
-	@rm -rf $(HOME)/.config/neofetch
-	@ln -sf $(CURDIR)/.config/neofetch $(HOME)/.config/neofetch
 
 .PHONY: vim
 vim:
@@ -58,21 +69,10 @@ ifneq ($(USER), root)
 endif
 	@cd $(CURDIR)/.config/nvim && git switch main && git pull origin main
 
-.PHONY: git
-git:
-	@ln -sf $(CURDIR)/.gitconfig $(HOME)/.gitconfig
-
-.PHONY: gpg
-gpg:
-	@mkdir -p $(HOME)/.gnupg
-	@ln -sf $(CURDIR)/.gnupg/gpg-agent.conf $(HOME)/.gnupg/gpg-agent.conf
-
-.PHONY: agent
-agent:
-	@mkdir -p $(HOME)/.gemini $(HOME)/.gemini/config
-	@ln -sf $(CURDIR)/agent/GEMINI.md $(HOME)/.gemini/GEMINI.md
-	@ln -sf $(HOME)/.gemini/GEMINI.md $(HOME)/.gemini/config/GEMINI.md
-	@cd $(CURDIR)/agent && git switch main && git pull origin main
+.PHONY: neofetch
+neofetch:
+	@rm -rf $(HOME)/.config/neofetch
+	@ln -sf $(CURDIR)/.config/neofetch $(HOME)/.config/neofetch
 
 .PHONY: kitty
 kitty:
